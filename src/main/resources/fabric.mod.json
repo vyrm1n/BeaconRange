@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "beaconrange",
+  "version": "${version}",
+  "name": "Beacon Range",
+  "description": "Extends the range of beacons. The range multiplier is set in config/beaconrange.json.",
+  "authors": [ "vyrm1n" ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [ "io.github.vyrm1n.beaconrange.BeaconRange" ]
+  },
+  "mixins": [ "beaconrange.mixins.json" ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=26.3"
+  }
+}
