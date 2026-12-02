@@ -3,7 +3,7 @@
   "id": "beaconrange",
   "version": "${version}",
   "name": "Beacon Range",
-  "description": "Extends the range of beacons. The range multiplier is set in config/beaconrange.json.",
+  "description": "Extends the range of beacons. Set the range multiplier in config/beaconrange.json or with /beaconrange set <multiplier>.",
   "authors": [ "vyrm1n" ],
   "license": "MIT",
   "environment": "*",
@@ -12,6 +12,7 @@
   },
   "mixins": [ "beaconrange.mixins.json" ],
   "depends": {
+    "fabric-api": "*",
     "fabricloader": ">=0.15.0",
     "minecraft": "1.20.1"
   }
