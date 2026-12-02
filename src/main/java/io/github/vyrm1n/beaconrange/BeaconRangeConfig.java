@@ -2,6 +2,7 @@ package io.github.vyrm1n.beaconrange;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -16,29 +17,34 @@ public class BeaconRangeConfig {
      */
     public double rangeMultiplier = 2.0;
 
+    /** fallback to defaults in case config broken */
     public static BeaconRangeConfig load(Path path) {
-        BeaconRangeConfig config = new BeaconRangeConfig();
-
-        if (Files.exists(path)) {
-            try {
-                BeaconRangeConfig read = GSON.fromJson(Files.readString(path), BeaconRangeConfig.class);
-                if (read != null) {
-                    config = read;
-                }
-            } catch (Exception e) {
-                BeaconRange.LOGGER.error("Could not read {}, using defaults", path, e);
-                return config.sanitized();
-            }
-        }
-
-        config = config.sanitized();
-        // Write back so the file always exists and reflects the values in use.
+        BeaconRangeConfig config;
         try {
-            Files.writeString(path, GSON.toJson(config));
+            config = read(path);
+        } catch (IOException | JsonParseException e) {
+            BeaconRange.LOGGER.error("Could not read {}, using defaults", path, e);
+            return new BeaconRangeConfig();
+        }
+        config.save(path);
+        return config;
+    }
+
+    /** Reads config file or uses default if not found */
+    public static BeaconRangeConfig read(Path path) throws IOException, JsonParseException {
+        if (!Files.exists(path)) {
+            return new BeaconRangeConfig();
+        }
+        BeaconRangeConfig read = GSON.fromJson(Files.readString(path), BeaconRangeConfig.class);
+        return read != null ? read.sanitized() : new BeaconRangeConfig();
+    }
+
+    public void save(Path path) {
+        try {
+            Files.writeString(path, GSON.toJson(this));
         } catch (IOException e) {
             BeaconRange.LOGGER.error("Could not write {}", path, e);
         }
-        return config;
     }
 
     private BeaconRangeConfig sanitized() {
