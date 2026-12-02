@@ -5,7 +5,9 @@ Beacons reach further. You choose how much further via command or in the config 
 ## Commands
 
 `/beaconrange` shows the current multiplier and max range
+
 `/beaconrange` set <multiplier> changes it and saves the config (operators only)
+
 `/beaconrange` reload re-reads config/beaconrange.json after editing it by hand (operators only)
 
 ## Details
