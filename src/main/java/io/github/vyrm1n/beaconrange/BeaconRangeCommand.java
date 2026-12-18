@@ -2,10 +2,11 @@ package io.github.vyrm1n.beaconrange;
 
 import com.google.gson.JsonParseException;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.DoubleArgument;
 import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
@@ -27,11 +28,11 @@ public final class BeaconRangeCommand {
         dispatcher.register(Commands.literal("beaconrange")
                 .executes(ctx -> show(ctx.getSource()))
                 .then(Commands.literal("set")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("multiplier", DoubleArgumentType.doubleArg(0))
-                                .executes(ctx -> set(ctx.getSource(), DoubleArgumentType.getDouble(ctx, "multiplier")))))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("multiplier", DoubleArgument.doubleArg(0))
+                                .executes(ctx -> set(ctx.getSource(), DoubleArgument.getDouble(ctx, "multiplier")))))
                 .then(Commands.literal("reload")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .executes(ctx -> reload(ctx.getSource()))));
     }
 
